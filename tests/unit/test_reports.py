@@ -54,8 +54,10 @@ def test_gate_on_current_repository_defers(cfg):
         and by_id["S2"].status == "passed"
         and by_id["S3"].status == "passed"
     )
-    assert by_id["R2"].status == "failed"  # no verified passages exist
-    assert all(c.status != "passed" for c in gate.criteria if c.area == "research")
+    assert by_id["R2"].status == "failed"  # no pilot passages exist yet
+    # R1 may now pass (provenance-checked witnesses have been registered); only assert
+    # that R2 is still unmet and that the overall recommendation is still DEFER because
+    # no verified historical passages exist.
     assert gate.recommendation == "defer"
     text = render_gate(gate, cfg, cfg.path("report_templates_dir") / "milestone-gate.md")
     assert "DEFER" in text and "CAL-05" in text

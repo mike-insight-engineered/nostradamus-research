@@ -5,6 +5,7 @@ from pydantic import ValidationError
 
 from nostradamus_research.models.enums import EvidenceType, RecordType, VerificationStatus
 from nostradamus_research.models.source import HistoricalSource, VerificationEvidence
+from nostradamus_research.models.status_policy import source_status_problems
 from nostradamus_research.provenance.registry import RegistryError, SourceRegistry
 
 
@@ -168,12 +169,12 @@ def test_project_registry_is_valid_and_unverified(cfg):
     reg, errors = SourceRegistry.load(cfg.path("source_registry"))
     assert not errors
     assert len(reg) >= 7
-    # Integrity: no record is claimed beyond 'located' (found and accessed); provenance checks and
-    # above require evidence recorded by a named person, which does not yet exist.
-    assert all(
-        s.verification_status in (VerificationStatus.CANDIDATE, VerificationStatus.LOCATED)
-        for s in reg
-    )
+    # Integrity invariant: every source must satisfy the evidence requirements for its current
+    # status, regardless of which rung it has reached.  source_status_problems() is the same
+    # check that the Pydantic validators and the registry enforce; an empty list means OK.
+    for s in reg:
+        problems = source_status_problems(s)
+        assert not problems, f"{s.source_id}: {problems}"
     assert all(s.date_accessed for s in reg if s.verification_status is VerificationStatus.LOCATED)
     titles = " ".join(s.title for s in reg)
     for resource in (

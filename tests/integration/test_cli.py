@@ -75,7 +75,7 @@ def test_sources_audit_to_file(tmp_path):
     r = run("sources", "audit", "--output", str(out))
     assert r.exit_code == 0
     text = out.read_text(encoding="utf-8")
-    assert "NO SOURCE HAS BEEN AUTHENTICATED" in text and "Outstanding concerns" in text
+    assert "SRC-ERASMUS-MORIAE-1512-SCHURER" in text and "Outstanding concerns" in text
 
 
 def test_passages_validate():
