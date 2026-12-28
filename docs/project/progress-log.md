@@ -3,6 +3,33 @@
 Newest first. Record what was done, what evidence supports it, and what remains. Record paid-API
 use with estimated and actual cost.
 
+## 2026-12-25 — LA-01 provenance verification: SRC-ERASMUS-MORIAE-1512-SCHURER
+
+**Done (project lead, Michael Minto):**
+- Examined the e-rara catalogue entry for the 1512 Schürer Moriae Encomium (Zentralbibliothek
+  Zürich, III M 81,2). Confirmed: Erasmus authorship, title, Strasbourg printing by Matthias
+  Schürer, October 1512, catalogue identifier VD16 E 3181.
+- Visually confirmed the digitised page (canvas 17496718, signature 'Aa iiij') contains the LA-01
+  passage beginning "Tametsi quorsum tandem attinet".
+- Recorded `catalogue_record` and `digital_facsimile` evidence in the source registry; promoted
+  source to `provenance_checked`.
+- Recorded the first human transcription review of LA-01 in
+  `research/pilot/review-packets/LA-01/signoff.md`. The draft passage in
+  `data/transcriptions/drafts/pilot_draft_passages.cleared.jsonl` retains only its 2026-10-21
+  AI-assisted creation event and has not been promoted to `transcription_verified`.
+
+**Still outstanding:**
+- USTC number for the 1512 Schürer edition not yet looked up.
+- Independent scholarly examination of this witness by a second person.
+- No transcription verified against facsimile (QC1 is not complete).
+- No expert source review.
+
+**Gate:** DEFER (no verified historical passages in corpus).
+
+**Paid API use:** none.
+
+---
+
 ## 2026-10-21 — Phase 2 remediation: rights, candidate audit, reference-first planning, Git preparation
 
 **Decisions recorded (project lead):** software GPL-3.0-or-later; software and data licences separate; no blanket

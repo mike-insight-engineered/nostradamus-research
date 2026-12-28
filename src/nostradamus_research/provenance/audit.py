@@ -16,6 +16,31 @@ from ..models.enums import (
 from ..models.passage import Passage
 from .registry import SourceRegistry
 
+# ---------------------------------------------------------------------------
+# Known template phrases used when creating registry records at specific rungs.
+# These are TARGETED string checks for a specific, known template phrase —
+# not broad pattern-matching rules.  Each tuple is (minimum_status, phrase):
+# a warning fires when a source is at or above minimum_status and its
+# outstanding_work still contains the phrase.
+# ---------------------------------------------------------------------------
+_STALE_OW_PHRASES: list[tuple[VerificationStatus, str]] = [
+    (VerificationStatus.LOCATED, "Locate a digitised exemplar"),
+    (VerificationStatus.PROVENANCE_CHECKED, "to reach provenance_checked"),
+]
+
+# Template phrases in uncertainty_notes that become inaccurate once a source
+# has been advanced to the named status.
+_STALE_UN_PHRASES: list[tuple[VerificationStatus, str]] = [
+    (
+        VerificationStatus.PROVENANCE_CHECKED,
+        "no person has yet compared them with the physical or facsimile title page",
+    ),
+    (
+        VerificationStatus.PROVENANCE_CHECKED,
+        "NOT yet checked against a catalogue record",
+    ),
+]
+
 
 @dataclass(frozen=True)
 class AuditIssue:
@@ -124,4 +149,70 @@ def audit_corpus(
             if ref.translator_type is TranslatorType.MACHINE:
                 audit.add("error", ref.reference_id, "machine_reference",
                           "machine output cannot serve as a calibration reference")  # fmt: skip
+    return audit
+
+
+def audit_source_consistency(registry: SourceRegistry) -> ProvenanceAudit:
+    """Warn about cross-field contradictions in source records.
+
+    Issues *warnings* only; never automatically changes evidence or status.
+    Checks are based on specific, testable conditions and known template phrases —
+    not broad text-matching rules.
+
+    - ``stale_outstanding_work``: an outstanding_work item refers to a task that the
+      source's current verification_status implies has already been completed.
+    - ``stale_uncertainty_notes``: uncertainty_notes contains boilerplate language that
+      was written before verification work was performed.
+    """
+    audit = ProvenanceAudit(n_sources=len(registry), n_passages=0)
+    for src in registry:
+        rank = status_rank(src.verification_status)
+        for min_status, phrase in _STALE_OW_PHRASES:
+            if rank >= status_rank(min_status):
+                for item in src.outstanding_work:
+                    if phrase in item:
+                        audit.add(
+                            "warning",
+                            src.source_id,
+                            "stale_outstanding_work",
+                            f"source is at '{src.verification_status}' but outstanding_work "
+                            f"item contains '{phrase}'; this item may already be completed",
+                        )
+        if src.uncertainty_notes:
+            for min_status, phrase in _STALE_UN_PHRASES:
+                if rank >= status_rank(min_status) and phrase in src.uncertainty_notes:
+                    audit.add(
+                        "warning",
+                        src.source_id,
+                        "stale_uncertainty_notes",
+                        f"source is at '{src.verification_status}' but uncertainty_notes "
+                        f"contains '{phrase}'; this may be outdated boilerplate",
+                    )
+    return audit
+
+
+def audit_references_for_calibration(passages: list[Passage]) -> ProvenanceAudit:
+    """Return errors for passages whose reference translations have uncleared rights.
+
+    This is an enforceable calibration boundary: a reference translation with
+    ``rights_status`` of ``unknown``, ``restricted`` or ``not_permitted`` cannot
+    serve as a calibration benchmark.  Call this before ``build_items()`` and abort
+    if the returned audit has errors.
+
+    Preserves the ability to store incomplete candidate records: passages with no
+    reference translations, or with references whose rights are under investigation,
+    simply must not enter the calibration denominator until rights are confirmed.
+    """
+    audit = ProvenanceAudit(n_sources=0, n_passages=len(passages))
+    for p in passages:
+        for ref in p.reference_translations:
+            if ref.rights_status not in COMMITTABLE_RIGHTS:
+                audit.add(
+                    "error",
+                    ref.reference_id,
+                    "reference_rights_uncalibrated",
+                    f"reference translation '{ref.reference_id}' on passage '{p.passage_id}' "
+                    f"has rights_status '{ref.rights_status}'; references with uncleared rights "
+                    "cannot be used as calibration benchmarks",
+                )
     return audit

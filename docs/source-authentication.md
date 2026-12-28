@@ -41,7 +41,19 @@ Otherwise, keep material local (`data/raw/` is git-ignored) and store only ident
 
 ## Current state (2026-10-21)
 
-The registry has 26 candidate records: 14 repositories and reference works, 12 witnesses. All are at
-`candidate`. Bibliographic details were entered from general scholarly knowledge and have **not**
-been checked against catalogues. No URL has been accessed for verification. See
+The registry was initialised with 26 records: 14 repositories and reference works, 12 witnesses.
+All were at `candidate`. Bibliographic details were entered from general scholarly knowledge and had
+**not** been checked against catalogues. No URL had been accessed for verification. See
 `reports/source-audit.md`.
+
+## Current state (updated 2026-12-28)
+
+Since initial registration, one witness has been advanced:
+
+- **SRC-ERASMUS-MORIAE-1512-SCHURER** (*Moriae Encomium*, Schürer, Strasbourg, 1512) is at
+  `provenance_checked`. Project lead (Michael Minto) examined the e-rara record and facsimile on
+  2026-12-25, confirming authorship, title, place, date and VD16 E 3181 against the digitised
+  copy at Zentralbibliothek Zürich, III M 81,2. Outstanding: USTC lookup; independent scholarly
+  examination by a second person.
+
+No transcriptions have been verified (QC1). No expert source review has been completed.

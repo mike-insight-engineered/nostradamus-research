@@ -984,6 +984,20 @@ def calibrate_report(
 
             print(str(exc), file=sys.stderr)
             raise typer.Exit(code=1) from exc
+    # Reference translation rights gate: uncleared rights cannot enter calibration
+    from .provenance.audit import audit_references_for_calibration
+
+    real_passages = [
+        p for p in passages.values() if p.data_origin is not DataOrigin.SYNTHETIC_FIXTURE
+    ]
+    if real_passages:
+        rights_audit = audit_references_for_calibration(real_passages)
+        if not rights_audit.ok:
+            import sys
+
+            for issue in rights_audit.errors:
+                print(f"Rights error [{issue.record_id}]: {issue.message}", file=sys.stderr)
+            raise typer.Exit(code=1)
     items = build_items(results, group_reviews(linked), passages, cfg.evaluation.correctness)
     cl = cfg.evaluation.statistics.confidence_level
     overall = analyse(items, cfg.evaluation.calibration, cl)
