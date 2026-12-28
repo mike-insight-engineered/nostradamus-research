@@ -13,12 +13,13 @@ import json
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Literal
+from typing import Literal, cast
 
 from ..config import AppConfig
 from ..corpus.io import load_passages
 from ..corpus.leakage import check_leakage
 from ..corpus.stats import compute_stats, is_eligible
+from ..evaluation.review_coverage import _evaluate_r7
 from ..models.enums import (
     COMMITTABLE_RIGHTS,
     DataOrigin,
@@ -174,19 +175,22 @@ def evaluate_gate(cfg: AppConfig, *, schemas_current: bool | None = None) -> Gat
              f"pipelines with non-synthetic, non-mock runs: {sorted(map(str, covered)) or 'none'}")  # fmt: skip
 
     reviews_dir = cfg.root / "data" / "annotations" / "reviews"
-    n_reviews = (
-        sum(
-            1
-            for f in reviews_dir.glob("*.jsonl")
-            for line in f.read_text(encoding="utf-8").splitlines()
-            if line.strip()
-        )
-        if reviews_dir.exists()
-        else 0
+    attestation_path = cfg.root / "data" / "annotations" / "reviewer_attestations.json"
+    _r7_status, r7_detail = _evaluate_r7(
+        cfg.path("runs_dir"),
+        reviews_dir,
+        attestation_path,
+        cfg.evaluation.review,
+        cfg.evaluation.correctness.target,
+        covered,
     )
-    gate.add("R7", "research", "Blinded expert review of pilot outputs completed",
-             "not_evaluated" if not covered else ("passed" if n_reviews else "failed"),
-             f"{n_reviews} imported review records in data/annotations/reviews/")  # fmt: skip
+    gate.add(
+        "R7",
+        "research",
+        "Blinded expert review of pilot outputs completed",
+        cast(Status, _r7_status),
+        r7_detail,
+    )
     gate.add(
         "R8",
         "research",

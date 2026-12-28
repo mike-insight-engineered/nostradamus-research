@@ -1,0 +1,6 @@
+unit,source_anchor,meaning_to_adjudicate,translation_pitfall,lexical_or_scholarly_source,evidence_status,expert_decision,expert_name,decision_date,notes
+U1,Tametsi quorsum tandem attinet,concessive rhetorical question,turning question into statement,1512 witness,proposed_pending_expert,,,,
+U2,mei velut umbram atque imaginem finitione,shadow and image metaphor in a definition,collapsing imagery or mistaking definition for ending,1512 witness; normalised Latin comparison,proposed_pending_expert,,,,
+U3,cum ipsam me coram praesentes praesentem oculis intueamini,audience sees speaker herself present,loss of repeated presence and direct address,1512 witness,proposed_pending_expert,,,,
+U4,vera illa largitrix ἐάων,giver of good things or good fortune,narrowing to wealth only or happiness only,LSJ ἐΰς Greek genitive plural ἐάων,lexical_dictionary_supported_pending_expert,,,,
+U5,quam Latini stulticiam Graeci μωρίαν appellant,Latin and Greek naming of Folly,source languages lost or 1512 spelling overwritten,1512 witness and online Latin comparator,proposed_pending_expert,,,,

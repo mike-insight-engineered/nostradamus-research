@@ -5,7 +5,7 @@ Machine-readable source: [`backlog.yaml`](backlog.yaml), validated by tests and 
 or empty directory is never evidence of completion. Statuses: Not started · In progress · Blocked ·
 Ready for review · Complete.
 
-*Last updated: 2026-10-21 (Phase 2 remediation)*
+*Last updated: 2026-12-28 (C1 integrity and coordination)*
 
 | ID | Activity | Overall | Software | Research | Depends on |
 |---|---|---|---|---|---|
@@ -28,14 +28,25 @@ Ready for review · Complete.
 
 - **CAL-01–04:** implemented by the initial software build; protocols and rubric need project-lead review and a
   reviewer pilot before they can be Complete.
-- **CAL-02 (Phase 2):** 47 registry records: 24 `located` (digitised exemplar or resource accessed on 2026-10-21),
-  23 `candidate`, **0 `provenance_checked`**. Rights are documented per layer in
+- **CAL-02:** 50 registry records: 25 `located`, 24 `candidate`, **1 `provenance_checked`**.
+  `SRC-ERASMUS-MORIAE-1512-SCHURER` (Erasmus *Moriae*, Schürer, Strasbourg 1512) reached
+  `provenance_checked` on 2026-12-25 (catalogue_record and digital_facsimile evidence by Michael
+  Minto). Outstanding for this witness: USTC lookup; independent scholarly examination. All other
+  witnesses remain at `located` or `candidate`. Rights documented per layer in
   `research/pilot/source-licence-audit.md`. Open issues: `research/pilot/provenance-issues.md`.
-- **CAL-05–08 (Phase 2):** 20 pilot slots in `data/candidates/pilot_candidates.jsonl` (5 per group). 10 have
-  page-level locators. 4 AI-assisted **unverified** draft diplomatic transcriptions exist, one per group
-  (`data/transcriptions/drafts/`). **No passage is verified, and none has been imported into the research corpus.**
-- **CAL-09 (Phase 2):** availability matrix compiled from general knowledge (nothing located or licensed);
-  translator brief prepared. No reference translation exists.
+- **CAL-05:** 20 pilot slots in `data/candidates/pilot_candidates.jsonl` (5 per group). 4
+  AI-assisted **unverified** draft transcriptions exist. FP-05 (Dentière 1539): first human review
+  of a 9-line candidate completed 2026-12-27 by project lead; corrections in private materials;
+  independent blind check requested, not yet confirmed; source at `located`; passage not verified.
+  **0 eligible fully verified passages in any group.**
+- **CAL-07:** LA-01 source `SRC-ERASMUS-MORIAE-1512-SCHURER` at `provenance_checked`. First human
+  transcription review of PSG-LP-0001 completed 2026-12-25 by project lead
+  (`research/pilot/review-packets/LA-01/signoff.md`); independent check outstanding; passage remains
+  at `candidate`. **0 eligible fully verified passages.**
+- **CAL-09:** availability matrix compiled; translator brief prepared. Translation cannot begin for
+  any passage until QC1 verification (second independent check) is complete. Introductory enquiries
+  sent to relevant specialists; no translator or reviewer has agreed to contribute.
+  **No approved FR or EN reference translation exists.**
 - **Remediation (2026-10-21):** split licensing adopted (software GPL-3.0-or-later; original docs and annotations CC BY 4.0;
   third-party material under its own terms). Rights matrix with URL, evidence and date; 20-slot quality audit;
   replacements proposed for MX-05 and LA-05; review packets for the four drafts; three published translations confirmed
