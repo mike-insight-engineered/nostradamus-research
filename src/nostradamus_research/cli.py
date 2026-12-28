@@ -848,6 +848,61 @@ def review_agreement(
             console.print(f"  [yellow]{n}[/]")
 
 
+@review_app.command("coverage")
+@handled
+def review_coverage(
+    linked: Path = typer.Argument(..., help="Linked reviews JSONL from `review import`."),
+    output: Path | None = typer.Option(None, help="Write summary JSON to this file."),
+) -> None:
+    """Validate independent-reviewer coverage and report per-item and aggregate status."""
+    import json as _json
+
+    from .evaluation.review_coverage import validate_review_coverage
+    from .evaluation.review_package import read_linked_reviews
+
+    cfg = _cfg()
+    revs = [lr.review for lr in read_linked_reviews(linked)]
+    summary = validate_review_coverage(
+        revs, cfg.evaluation.review, target=cfg.evaluation.correctness.target
+    )
+
+    t = Table("item_id", "status", "n_fr", "n_en", "conflicts", "notes")
+    for ir in summary.items:
+        conflicts = (
+            " ".join(
+                filter(
+                    None, ["FR" if ir.has_conflict_fr else "", "EN" if ir.has_conflict_en else ""]
+                )
+            )
+            or "—"
+        )
+        notes_str = "; ".join(ir.notes)[:60] + ("…" if len("; ".join(ir.notes)) > 60 else "")
+        t.add_row(ir.item_id, ir.status.value, str(ir.n_qualified_fr), str(ir.n_qualified_en),
+                  conflicts, notes_str)  # fmt: skip
+    console.print(t)
+
+    console.print(f"items_total={summary.n_items_total}  "
+                  f"evaluation_accepted={summary.n_evaluation_accepted}  "
+                  f"adjudication_required={summary.n_adjudication_required}  "
+                  f"insufficient_coverage={summary.n_insufficient_coverage}  "
+                  f"submitted={summary.n_submitted}")  # fmt: skip
+    for lim in summary.limitations:
+        console.print(f"[dim]{lim}[/]")
+
+    if output:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(
+            _json.dumps(summary.model_dump(mode="json"), indent=2, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        console.print(f"Wrote {_rel(cfg, output)}")
+
+    all_accepted = (
+        summary.n_items_total > 0 and summary.n_evaluation_accepted == summary.n_items_total
+    )
+    raise typer.Exit(0 if all_accepted else 1)
+
+
 # -------------------------------------------------------------------------- evaluate
 def _linked(paths: list[Path]) -> list[Any]:
     from .evaluation.review_package import read_linked_reviews
@@ -899,12 +954,36 @@ def calibrate_report(
     """Calibration of stated confidence against reviewed correctness."""
     from .calibration.analysis import analyse
     from .calibration.dataset import build_items, group_reviews
+    from .evaluation.review_coverage import (
+        CoverageEligibilityError,
+        assert_eligible_for_calibration,
+        validate_coverage_for_outputs,
+    )
     from .reporting.calibration_report import render_calibration
 
     cfg = _cfg()
     manifests, results = _load_runs(run)
     passages = _passages_for(cfg, manifests, passages_path)
     linked = _linked(reviews)
+    from .models.enums import DataOrigin
+
+    # Only check coverage eligibility for real (non-synthetic, non-mock) results
+    real_result_ids = frozenset(
+        r.result_id
+        for r in results
+        if not r.is_mock and r.data_origin is not DataOrigin.SYNTHETIC_FIXTURE
+    )
+    if real_result_ids:
+        summary = validate_coverage_for_outputs(
+            linked, real_result_ids, cfg.evaluation.review, cfg.evaluation.correctness.target
+        )
+        try:
+            assert_eligible_for_calibration(summary)
+        except CoverageEligibilityError as exc:
+            import sys
+
+            print(str(exc), file=sys.stderr)
+            raise typer.Exit(code=1) from exc
     items = build_items(results, group_reviews(linked), passages, cfg.evaluation.correctness)
     cl = cfg.evaluation.statistics.confidence_level
     overall = analyse(items, cfg.evaluation.calibration, cl)
