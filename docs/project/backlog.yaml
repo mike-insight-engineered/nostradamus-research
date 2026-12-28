@@ -7,7 +7,7 @@
 # workstream is Complete AND evidence is cited. A template or empty directory
 # is never evidence of completion.
 milestone: M1
-updated: "2026-10-21 (Phase 2 remediation)"
+updated: "2026-12-28 (C1 integrity and coordination)"
 items:
   - id: CAL-01
     title: Create repository research protocol and project configuration
@@ -28,16 +28,17 @@ items:
     depends_on: [CAL-01]
     deliverables: [data/sources/source_registry.jsonl, data/sources/source_candidates.csv, docs/source-authentication.md]
     evidence:
-      - "Remediation: 50 records — 26 located, 24 candidate, 0 provenance_checked"
+      - "2026-12-28: 50 records — 25 located, 24 candidate, 1 provenance_checked"
+      - "SRC-ERASMUS-MORIAE-1512-SCHURER at provenance_checked: catalogue_record and digital_facsimile evidence recorded 2026-12-25 by Michael Minto"
       - "research/pilot/rights-provenance-matrix.md (determinations with URL, evidence type, date)"
       - "research/pilot/source-licence-audit.md (layered rights per platform and witness)"
       - "research/pilot/evidence/ (BnF catalogue matches, e-rara records, BVH rights excerpts)"
     notes: >-
-      Witnesses matched to BnF catalogue records via Gallica links, or to e-rara records with VD16
-      references. No catalogue_record evidence has been entered by a named person, so no witness is
-      provenance_checked. Open: current Gallica terms (page not readable), BVH licence conflict,
-      USTC numbers, digitised-copy identification (research/pilot/provenance-issues.md). Remediation READ BnF
-      metadata licence (Licence Ouverte) and e-rara terms; the Gallica CGU is still unread (HTTP 403).
+      One witness is now provenance_checked: SRC-ERASMUS-MORIAE-1512-SCHURER (Erasmus Moriae, Schürer,
+      Strasbourg 1512; ZBZ III M 81,2; VD16 E 3181). Outstanding for this witness: USTC lookup;
+      independent scholarly examination. All other witnesses at located or candidate. Open: current
+      Gallica terms (page not readable), BVH licence conflict, USTC numbers for all other witnesses
+      (research/pilot/provenance-issues.md).
 
   - id: CAL-03
     title: Define sampling and dataset partition methodology
@@ -71,7 +72,7 @@ items:
       - "data/candidates/pilot_candidates.jsonl (FP-01..FP-05)"
       - "data/transcriptions/drafts/pilot_draft_passages.jsonl (PSG-FP-0001)"
     notes: >-
-      Slots FP-01..FP-05 identified (du Bellay Deffence 1549; Heptaméron 1559; Crenne Songe 1541; Aneau Alector 1560; Dentière Epistre 1539). One AI-assisted UNVERIFIED draft (PSG-FP-0001). 0 verified passages.
+      Slots FP-01..FP-05 identified (du Bellay Deffence 1549; Heptaméron 1559; Crenne Songe 1541; Aneau Alector 1560; Dentière Epistre 1539). One AI-assisted UNVERIFIED draft (PSG-FP-0001). FP-05 (Dentière 1539, SRC-DENTIERE-EPISTRE-1539): first human review of a 9-line candidate completed 2026-12-27 by project lead; corrections and uncertainty notes in private local materials, not imported; source remains located; independent blind check requested, not yet confirmed. 0 eligible fully verified passages.
 
   - id: CAL-06
     title: Acquire five verified French poetry passages
@@ -97,7 +98,7 @@ items:
       - "data/candidates/pilot_candidates.jsonl (LA-01..LA-05)"
       - "PSG-LP-0001 draft"
     notes: >-
-      Remediation: LA-05 replacement proposed (Atrocianus 1528). Slots LA-01..LA-05 identified (Erasmus Moriae Strasbourg 1512; Colloquia Basel 1520 and Zürich c.1540 — same work; Bèze Poemata 1548; Valla Basel 1526). One UNVERIFIED draft (PSG-LP-0001). 0 verified passages.
+      Remediation: LA-05 replacement proposed (Atrocianus 1528). Slots LA-01..LA-05 identified (Erasmus Moriae Strasbourg 1512; Colloquia Basel 1520 and Zürich c.1540 — same work; Bèze Poemata 1548; Valla Basel 1526). One UNVERIFIED draft (PSG-LP-0001) for LA-01; source SRC-ERASMUS-MORIAE-1512-SCHURER at provenance_checked. First human transcription review completed 2026-12-25 by project lead (research/pilot/review-packets/LA-01/signoff.md); independent check outstanding. Passage PSG-LP-0001 remains at candidate; transcription_verified requires a second reviewer. 0 eligible fully verified passages.
 
   - id: CAL-08
     title: Acquire five verified multilingual or difficult passages
@@ -123,7 +124,7 @@ items:
       - "research/pilot/reference-translation-matrix.md"
       - "research/pilot/reference-translation-queue.md (brief)"
     notes: >-
-      Remediation: three published translations CONFIRMED to exist (Finch 2010; Helgerson 2006; Miller 1979), none licensed, base texts not yet confirmed; assignments for the four Target-1 passages prepared. Nothing obtained or licensed. Edition-mismatch caveat recorded. Translator brief prepared. References must be independent and rights-cleared.
+      Remediation: three published translations confirmed to exist (Finch 2010; Helgerson 2006; Miller 1979), none licensed, base texts not yet confirmed; assignments for the four Target-1 passages prepared. Nothing obtained or licensed. Edition-mismatch caveat recorded. Translator brief prepared. References must be independent and rights-cleared. Translation cannot begin for any passage until QC1 verification (second independent check) is complete. Introductory enquiries sent to relevant specialists; no translator or reviewer has agreed to contribute. No approved FR or EN reference translation exists.
 
   - id: CAL-10
     title: Complete review of the initial 20-passage feasibility dataset

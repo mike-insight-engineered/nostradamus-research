@@ -3,6 +3,48 @@
 Newest first. Record what was done, what evidence supports it, and what remains. Record paid-API
 use with estimated and actual cost.
 
+## 2026-12-28 — C1 software integrity improvements; QC1 preparation and coordination status
+
+**Software integrity (C1a–C1c, committed to branch `research/m1-la01-provenance`):**
+- C1a: Updated three unit tests to match `SRC-ERASMUS-MORIAE-1512-SCHURER` legitimately at
+  `provenance_checked`; no source data or evidence was changed.
+- C1b: Implemented independent-reviewer enforcement — `ReviewCoverageStatus` enum, expert-only
+  minimum check, `validate_review_coverage`, strengthened R7 gate, `nr review coverage` CLI
+  command, calibration boundary check; 38 new tests (157 → 195 total).
+- C1c: Reconciled stale `outstanding_work` and `uncertainty_notes` in source registry for
+  SRC-ERASMUS-MORIAE-1512-SCHURER; added `audit_source_consistency` and
+  `audit_references_for_calibration` to provenance audit; added reference-rights calibration gate
+  in CLI; created `docs/reviewer-independence-workflow.md`; updated source-authentication.md;
+  9 new tests (195 → 204 total).
+
+**QC1 preparation — LA-01 / PSG-LP-0001:**
+- Source `SRC-ERASMUS-MORIAE-1512-SCHURER` is at `provenance_checked` (evidence from 2026-12-25).
+- First human transcription review completed 2026-12-25 by project lead (Michael Minto);
+  no discrepancies identified; documented in
+  `research/pilot/review-packets/LA-01/signoff.md`.
+- Second independent human check is outstanding. PSG-LP-0001 remains at `candidate`;
+  `transcription_verified` and import require a second reviewer.
+- Reference translation (Workstream B) blocked on QC1 completion
+  (`research/pilot/reference-research/LA-01/LA01_workstream_B_plan.md`).
+
+**QC1 preparation — FP-05 / Marie Dentière 1539 (SRC-DENTIERE-EPISTRE-1539, `located`):**
+- First human review of a 9-line candidate passage completed 2026-12-27 by project lead.
+- Corrections and uncertainty notes are in private local materials; not imported into the
+  public repository. Passage not verified; source remains at `located`.
+- An independent blind check has been requested; no second reviewer has yet confirmed.
+
+**Academic engagement:**
+- Introductory enquiries sent to relevant specialists for Renaissance Latin/Greek and
+  sixteenth-century French. One specialist has raised methodological questions and received a
+  reply. No specialist has committed to translating or reviewing for this project.
+- Contact tracking and correspondence are kept in private materials.
+
+**Gate:** DEFER (no verified historical passages in corpus; all research criteria remain unmet).
+
+**Paid API use:** none.
+
+---
+
 ## 2026-12-25 — LA-01 provenance verification: SRC-ERASMUS-MORIAE-1512-SCHURER
 
 **Done (project lead, Michael Minto):**

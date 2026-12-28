@@ -8,9 +8,16 @@ Translators must work from the verified diplomatic text and the facsimile, and m
 |---|---|---|---|---|---|---|---|---|
 | FP-01 | PSG-FP-0001 | yes | yes | | | | not_started | transcription unverified |
 | FV-01 | PSG-FV-0001 | yes | yes | | | | not_started | transcription unverified |
-| LA-01 | PSG-LP-0001 | yes | yes | | | | not_started | transcription unverified |
+| LA-01 | PSG-LP-0001 | yes | yes | | | | not_started | transcription unverified (first review complete 2026-12-25; independent check outstanding) |
 | MX-01 | PSG-MX-0001 | yes | yes | | | | not_started | transcription unverified |
 | other 16 slots | — | yes | yes | | | | not_started | no transcription yet |
+
+**Planning note — FP-05 (Dentière 1539):** A 9-line candidate passage has been identified and
+received a first human review (2026-12-27, private materials). FP-05 will enter this queue only
+after QC1 verification is complete (independent checker confirms transcription). No assignment may
+be made before that gate. When ready, FP-05 will need both a modern French and a modern English
+reference translation from independent, qualified translators working from the verified diplomatic
+text.
 
 ---
 
